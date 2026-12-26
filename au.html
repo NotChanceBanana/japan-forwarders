@@ -155,7 +155,8 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px}nav a{font-weight:7
 <script>
 {const $=i=>document.getElementById(i),yen=n=>'¥'+Math.round(n).toLocaleString('en-US')+' (A$'+(n/105).toFixed(2)+')';
 const S1=[['Buyee',2130,'Small packet, no tracking'],['FROM JAPAN',2130,'Small packet, no tracking'],['Remambo',2500,'ePacket'],['Sendico',2500,'ePacket Light'],['Japan Rabbit',2578,'Air Packet'],['Neokyo',2722,'UPS'],['DEJAPAN',2800,'Small packet'],['ZenMarket',2875,'Small parcel'],['Doorzo',2900,'Air Packet'],['Aiyu Japan',3100,'Air Packet'],['OneMall',4359,'DHL']],S2=[['Baggage Forward',2130,'Small packet'],['Goyokikiya',3130,'Small packet, estimate'],['Blackship',3210,'Air Packet'],['tenso.com',3333,'ePacket Light'],['Sendon',4400,'EMS']];
-const bars=(id,d)=>$(id).innerHTML=d.map(c=>`<li class="${c[1]<=3500?'lo':c[1]<=5000?'mid':''}"><b>${c[0]}</b><strong>¥${c[1].toLocaleString('en-US')}</strong><small>A$${(c[1]/105).toFixed(2)}</small><small>${c[2]}</small><i style="--w:${c[1]/71.45}%"></i></li>`).join('');
+const tt=m=>/DHL|FedEx/.test(m)?'2 to 7 days':/UPS/.test(m)?'2 to 4 days':/ECMS/.test(m)?'7 to 14 days':/EMS/.test(m)?'3 to 14 days':'1 to 3 weeks';
+const bars=(id,d)=>$(id).innerHTML=d.map(c=>`<li class="${c[1]<=3500?'lo':c[1]<=5000?'mid':''}"><b>${c[0]}</b><strong>¥${c[1].toLocaleString('en-US')}</strong><small>A$${(c[1]/105).toFixed(2)}</small><small>${c[2]}</small><small>Transit: ${tt(c[2])}</small><i style="--w:${c[1]/71.45}%"></i></li>`).join('');
 bars('s1',S1);bars('s2',S2);
 
 const R=161;
